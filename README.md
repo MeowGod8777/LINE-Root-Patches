@@ -92,9 +92,11 @@ enable-module-update = false
 
 ### Public repo 注意
 
-這個 repo 是 Public。
+這個 repo 是 Public，以下資料不要丟上來：
 
-真實 LINE preference XML、帳號、token、cookie、聊天 DB、payment reserveId、好友識別資訊、未去識別的私有資料不要丟上來。
+- 真實 LINE preference XML、帳號、token、cookie。
+- 聊天 DB、payment reserveId、好友識別資訊。
+- 未去識別的私有資料。
 
 ---
 

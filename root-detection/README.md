@@ -1,6 +1,6 @@
 # LINE / LINE Pay Root detection 紀錄
 
-這頁只留能公開的判讀，不把 LINE 私有資料、完整 DB diff 或帳號狀態直接丟進 Public repo。
+這頁只留可公開的判讀。LINE 私有資料、完整 DB diff 和帳號狀態都不放進 Public repo。
 
 ## LINE Pay 警告
 

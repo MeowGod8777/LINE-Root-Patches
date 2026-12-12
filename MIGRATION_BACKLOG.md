@@ -1,6 +1,6 @@
 # LINE 舊資料回收清單
 
-這份記以前做過、但現在 repo 還沒完整收進來的 LINE 專屬資料。
+這份清單追蹤以前做過、但 repo 還沒收齊的 LINE 專屬資料。
 
 ## XML Guard
 
@@ -40,7 +40,7 @@
 
 ## Public repo 隱私規則
 
-以下不直接上傳：
+以下資料不直接上傳：
 
 - 真實 shared preference XML。
 - LINE DB / WAL 內容。
