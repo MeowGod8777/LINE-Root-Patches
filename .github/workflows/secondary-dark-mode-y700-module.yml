@@ -26,11 +26,11 @@ jobs:
         with:
           path: root-patches
 
-      - name: Checkout Andrew patches v1.6.0 source
+      - name: Checkout Andrew patches v1.8.0 source
         uses: actions/checkout@v4
         with:
           repository: andrewliang25/morphe-patches
-          ref: 01824ca7983f53c79e3f88e86b5818e9f9318ab2
+          ref: 757669144255bb802e19dd2c879d898bd2333a92
           path: andrew-patches
 
       - name: Checkout patched-apps builder baseline
@@ -80,8 +80,8 @@ jobs:
           mpp=$(find andrew-patches/patches/build/libs -maxdepth 1 -type f -name 'patches-*.mpp' | grep -Ev '(sources|javadoc)' | head -n 1)
           test -n "$mpp"
           mkdir -p patched-apps/temp/andrewliang25-rv
-          cp "$mpp" patched-apps/temp/andrewliang25-rv/patches-1.6.0.mpp
-          sha256sum patched-apps/temp/andrewliang25-rv/patches-1.6.0.mpp
+          cp "$mpp" patched-apps/temp/andrewliang25-rv/patches-1.8.0.mpp
+          sha256sum patched-apps/temp/andrewliang25-rv/patches-1.8.0.mpp
 
       - name: Write Y700 module build config
         run: |
@@ -92,7 +92,7 @@ jobs:
           [LINE-Y700-Secondary]
           app-name = "LINE"
           patches-source = "andrewliang25/morphe-patches"
-          patches-version = "1.6.0"
+          patches-version = "1.8.0"
           cli-source = "MorpheApp/morphe-cli"
           rv-brand = "MeowGod-Andrew"
           module-prop-name = "line-andrew"
@@ -107,6 +107,7 @@ jobs:
             'Hide Home modules' \
             'Disable VOOM' \
             'Hide VOOM tab' \
+            'Hide Shopping tab' \
             'Unlock Secondary native dark mode' \
             """
           archive-dlurl = "https://archive.org/download/andrews-apks/apks/jp.naver.line.android"
