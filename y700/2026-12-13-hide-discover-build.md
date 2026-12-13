@@ -13,7 +13,7 @@
 | CI VERIFIED | run 49062560146：7 個 patch 全部 `Applied`（含 Hide Shopping tab） |
 | 產物 | `line-meowgod-andrew-module-v26.11.0-arm64-v8a.zip` SHA-256 `9bd3c5e289701a4e909b4fc422354ed774d78a92bc42f96c96e4679a35df6d55`；module id `line-andrew-arm64`；patched base.apk `2375aea7a2c86931912d399200ccb58e5cca84c65e2155e06368dbe7dffb991a` |
 | 安裝路徑 | `customize.sh`：已安裝版本 = 26.11.0 = `PKG_VER` → `INS=false`，不會重裝或解除安裝 stock |
-| DEVICE VERIFIED | 未做 |
+| DEVICE VERIFIED（owner 回報，2026-12-13 11:48） | 刷入後逛逛分頁已消失；consumer namespace hash 與深色模式回歸尚未另行記錄 |
 
 ## 實機驗收
 1. 逛逛分頁消失；主頁、聊天、通話仍在。
