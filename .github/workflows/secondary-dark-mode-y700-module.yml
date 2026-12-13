@@ -26,11 +26,11 @@ jobs:
         with:
           path: root-patches
 
-      - name: Checkout Andrew patches v1.6.0 source
+      - name: Checkout Andrew patches v1.8.0 source
         uses: actions/checkout@v4
         with:
           repository: andrewliang25/morphe-patches
-          ref: 01824ca7983f53c79e3f88e86b5818e9f9318ab2
+          ref: 757669144255bb802e19dd2c879d898bd2333a92
           path: andrew-patches
 
       - name: Checkout patched-apps builder baseline
@@ -80,8 +80,8 @@ jobs:
           mpp=$(find andrew-patches/patches/build/libs -maxdepth 1 -type f -name 'patches-*.mpp' | grep -Ev '(sources|javadoc)' | head -n 1)
           test -n "$mpp"
           mkdir -p patched-apps/temp/andrewliang25-rv
-          cp "$mpp" patched-apps/temp/andrewliang25-rv/patches-1.6.0.mpp
-          sha256sum patched-apps/temp/andrewliang25-rv/patches-1.6.0.mpp
+          cp "$mpp" patched-apps/temp/andrewliang25-rv/patches-1.8.0.mpp
+          sha256sum patched-apps/temp/andrewliang25-rv/patches-1.8.0.mpp
 
       - name: Write Y700 module build config
         run: |
@@ -92,7 +92,7 @@ jobs:
           [LINE-Y700-Secondary]
           app-name = "LINE"
           patches-source = "andrewliang25/morphe-patches"
-          patches-version = "1.6.0"
+          patches-version = "1.8.0"
           cli-source = "MorpheApp/morphe-cli"
           rv-brand = "MeowGod-Andrew"
           module-prop-name = "line-andrew"
@@ -107,6 +107,7 @@ jobs:
             'Hide Home modules' \
             'Disable VOOM' \
             'Hide VOOM tab' \
+            'Hide Shopping tab' \
             'Unlock Secondary native dark mode' \
             """
           archive-dlurl = "https://archive.org/download/andrews-apks/apks/jp.naver.line.android"
@@ -114,6 +115,33 @@ jobs:
           uptodown-dlurl = "https://line.en.uptodown.com/android"
           EOF
           cat patched-apps/config-y700-secondary.toml
+
+      - name: Seed stock LINE 26.11.0 from patched-apps Release 8 (SHA-pinned)
+        working-directory: patched-apps
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Stock 26.11.0 is no longer served by archive/apkmirror/uptodown.
+          # Release 8 carries the exact stock splits now installed on the Y700 (2026-11-20 recovery).
+          mkdir -p temp/r8
+          gh release download 8 -R MeowGod8777/patched-apps -p 'line-andrew-module-v26.11.0-arm64-v8a.zip' -D temp/r8
+          echo "a8251c364988bf27c14c42f4de725e80fc0cff5a92a3bdad9c8da67b14a59892  temp/r8/line-andrew-module-v26.11.0-arm64-v8a.zip" | sha256sum -c
+          unzip -q -j temp/r8/line-andrew-module-v26.11.0-arm64-v8a.zip 'stock/*.apk' -d temp/r8/stock
+          ( cd temp/r8/stock && printf '%s\n' \
+            "3dad00933c2f3071565efb9b533187cd6c37c779ea92c8989e53dfe095680077  base.apk" \
+            "b73f4c6ae72a715abdde71cf7296c6af8ab90284b4840496f3cbe2028ca7d694  split_config.arm64_v8a.apk" \
+            "b4e93ead10f9613b2ef11fd8775f5d577a259bc029ecdc082586b8bdc96594f9  split_config.xxhdpi.apk" \
+            "d6e05dbbf3ed831bde9834675b51b05861397514d486c863f61b05cb02ba26ad  split_config.xxxhdpi.apk" | sha256sum -c )
+          out=temp/jp.naver.line.android-26.11.0-arm64-v8a.apk
+          ( cd temp/r8/stock && zip -q -0 "$GITHUB_WORKSPACE/patched-apps/$out.apkm" *.apk )
+          # Same merge + sign as utils.sh merge_splits (APKEditor 1.4.7, ks-p12.keystore).
+          curl -sSLf -o temp/apkeditor.jar https://github.com/REAndroid/APKEditor/releases/download/V1.4.7/APKEditor-1.4.7.jar
+          java -jar temp/apkeditor.jar merge -i "$out.apkm" -o "$out-unsigned" -clean-meta -f
+          java -jar bin/apksigner.jar sign --ks ks-p12.keystore --ks-pass pass:123456789 --key-pass pass:123456789 --ks-key-alias andrewliang --out "$out" "$out-unsigned"
+          rm -f "$out-unsigned" "$out.idsig"
+          rm -rf temp/r8
+          ls -l temp/
 
       - name: Build Root Mount module
         working-directory: patched-apps
